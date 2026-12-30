@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fdfcf9">
-  <meta name="description" content="Explore as animações 3D do Korino, o mascote da KeyCore Tech Hub. Experimente expressões e ações, copie o código e crie vídeos no estúdio.">
-  <title>Korino · Galeria de animações 3D | KeyCore Tech Hub</title>
+  <meta name="description" content="Explore o Korino em vídeos reais gerados por IA e 24 animações 3D interativas. O mascote da KeyCore Tech Hub em pelúcia cinematográfica e SDK web.">
+  <title>Korino · Vídeos IA e Galeria 3D | KeyCore Tech Hub</title>
   <link rel="canonical" href="https://keycoresh.github.io/korino/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Korino · Galeria de animações 3D">
-  <meta property="og:description" content="O mascote da KeyCore em 24 animações 3D. Escolha uma cena e crie seu próprio vídeo.">
+  <meta property="og:title" content="Korino · Vídeos IA e Galeria 3D">
+  <meta property="og:description" content="O mascote da KeyCore em vídeos cinematográficos gerados por IA e 24 animações 3D interativas.">
   <meta property="og:url" content="https://keycoresh.github.io/korino/">
-  <meta property="og:image" content="https://keycoresh.github.io/korino/thumbs/wave.png">
+  <meta property="og:image" content="https://keycoresh.github.io/korino/videos/wave.jpg">
   <link rel="icon" type="image/png" href="./thumbs/wave.png">
   <link rel="stylesheet" href="./gallery.css">
   <script src="./corino.min.js" defer></script>
@@ -44,15 +44,21 @@
     <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2 4 14h7l-1 8L20 10h-7Z"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
     <symbol id="star" viewBox="0 0 40 40"><path d="M20 0c2 14 6 18 20 20-14 2-18 6-20 20C18 26 14 22 0 20 14 18 18 14 20 0Z" fill="currentColor"/></symbol>
+    <symbol id="filmIcon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path fill="currentColor" stroke="none" d="M10 9.2 15.5 12 10 14.8Z"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M12 12 4 7.5"/></symbol>
+    <symbol id="volOn" viewBox="0 0 24 24"><path d="M11 6 6.5 9.5H3.5v5h3L11 18V6Zm4.5 2.8a5 5 0 0 1 0 6.4m2.8-9.2a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="volOff" viewBox="0 0 24 24"><path d="M11 6 6.5 9.5H3.5v5h3L11 18V6Zm5 3.5 5 5m0-5-5 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M15 4h5v5m-1.5-3.5L14 10M9 20H4v-5m1.5 3.5L10 14"/></symbol>
   </defs>
 </svg>
-<a class="skip" href="#galeria">Ir para as animações</a>
+<a class="skip" href="#videos">Ir para os vídeos reais</a>
 <header class="shell top">
   <a href="./" class="brand" aria-label="Korino, da KeyCore Tech Hub">
     <svg aria-hidden="true"><use href="#logo"/></svg>KeyCore
   </a>
   <nav id="nav" aria-label="Navegação principal">
-    <a href="#galeria">Animações</a>
+    <a href="#videos">Vídeos IA</a>
+    <a href="#galeria">Animações 3D</a>
     <a href="./guia.html">Documentação</a>
     <a href="./corino-animations.zip" download>Skill <svg aria-hidden="true" class="i"><use href="#download"/></svg></a>
     <a href="https://github.com/KeyCoreSH/korino" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#github"/></svg> GitHub</a>
@@ -65,13 +71,17 @@
     <div class="intro">
       <p class="eyebrow"><i></i> O mascote da KeyCore</p>
       <h1 id="headline">Korino<span>.</span></h1>
-      <p class="tagline">Vou de <b>0 a 100</b> em uma piscada.<br>Minha parte favorita? Acelerar suas ideias.</p>
+      <p class="tagline">Vou de <b>0 a 100</b> em uma piscada.<br>Agora em <b>vídeo real por IA</b> e 24 animações 3D.</p>
       <div class="introActions">
-        <a class="btn ink" href="#galeria">Ver animações <svg aria-hidden="true" class="i down"><use href="#arrow"/></svg></a>
-        <a id="movie" class="playVideo" href="./Corino-Preview.mp4"><span><svg aria-hidden="true" class="i"><use href="#play"/></svg></span>Ver vídeo</a>
+        <a id="movie" class="btn ink" href="./Corino-Preview.mp4"><svg aria-hidden="true" class="i"><use href="#play"/></svg>Assistir filme IA</a>
+        <a class="playVideo" href="#galeria"><span><svg aria-hidden="true" class="i down"><use href="#arrow"/></svg></span>Ver 24 cenas 3D</a>
       </div>
     </div>
-    <div class="heroVisual">
+    <div class="heroVisual" id="heroVisual" data-mode="video">
+      <div class="heroCinema" id="heroCinema">
+        <video id="heroVideo" src="./videos/wave.mp4" poster="./videos/wave.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Korino em vídeo cinematográfico gerado por IA no Google Flow"></video>
+        <span class="cinemaTag">Google Flow · Vídeo IA</span>
+      </div>
       <svg class="streaks" aria-hidden="true" viewBox="0 0 110 75"><path d="M20 42Q55 38 98 30M52 64l37-9M58 15l40-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"/></svg>
       <svg class="star" aria-hidden="true"><use href="#star"/></svg>
       <svg class="star two" aria-hidden="true"><use href="#star"/></svg>
@@ -80,15 +90,40 @@
         <canvas id="model" aria-label="Korino em 3D. Arraste ou use as setas para girar. Pressione Home para centralizar." tabindex="0"></canvas>
       </div>
       <div class="heroTools">
-        <button class="circle" id="toggle" aria-label="Pausar animação" title="Pausar animação"><svg aria-hidden="true" class="i"><use href="#pause"/></svg></button>
-        <button class="boost" id="boost" title="Acelerar o Korino" aria-pressed="false"><svg aria-hidden="true" class="i"><use href="#bolt"/></svg>Turbo</button>
+        <div class="modeSwitch" role="group" aria-label="Alternar entre vídeo IA e modelo 3D">
+          <button type="button" id="heroModeVideo" aria-pressed="true"><svg aria-hidden="true" class="i"><use href="#filmIcon"/></svg>Vídeo IA</button>
+          <button type="button" id="heroMode3d" aria-pressed="false"><svg aria-hidden="true" class="i"><use href="#cube"/></svg>3D</button>
+        </div>
+        <div class="heroVideoControls" id="heroVideoControls">
+          <button type="button" class="circle" id="heroMute" aria-label="Ativar som" title="Ativar som"><svg aria-hidden="true" class="i"><use href="#volOff"/></svg></button>
+          <button type="button" class="circle" id="heroExpand" aria-label="Abrir vídeo em tela cheia" title="Abrir vídeo com som"><svg aria-hidden="true" class="i"><use href="#expand"/></svg></button>
+        </div>
+        <div class="hero3dControls" id="hero3dControls" hidden>
+          <button type="button" class="circle" id="toggle" aria-label="Pausar animação" title="Pausar animação"><svg aria-hidden="true" class="i"><use href="#pause"/></svg></button>
+          <button type="button" class="boost" id="boost" title="Acelerar o Korino" aria-pressed="false"><svg aria-hidden="true" class="i"><use href="#bolt"/></svg>Turbo</button>
+        </div>
       </div>
     </div>
   </section>
+
+  <section id="videos" aria-labelledby="videosTitulo">
+    <div class="videosHead">
+      <div>
+        <div class="titleGroup">
+          <h2 id="videosTitulo">Vídeos reais</h2>
+          <span class="badgeCount">6</span>
+        </div>
+        <p class="sectionSub">Cenas cinematográficas geradas no Google Flow (Omni 1.2 Flash), levando o 3D base do Korino para pelúcia realista, iluminação de estúdio e som nativo.</p>
+      </div>
+      <button type="button" id="watchReel" class="btn reelBtn"><svg aria-hidden="true" class="i"><use href="#play"/></svg>Showreel completo · 30 s</button>
+    </div>
+    <div class="videoGrid" id="videoGrid"></div>
+  </section>
+
   <section id="galeria" aria-labelledby="galeriaTitulo">
     <div class="catalogHead">
       <div class="titleGroup">
-        <h2 id="galeriaTitulo">Animações</h2>
+        <h2 id="galeriaTitulo">Animações 3D</h2>
         <span id="count"></span>
       </div>
       <label class="search">
@@ -113,8 +148,9 @@
   </section>
 </main>
 <footer class="shell foot">
-  <div><b>Korino</b><span>KeyCore Tech Hub</span></div>
+  <div><b>Korino</b><span>KeyCore Tech Hub · Tecnologia que devolve tempo.</span></div>
   <div>
+    <a href="./Corino-Preview.mp4" download>Showreel IA <svg aria-hidden="true" class="i"><use href="#download"/></svg></a>
     <a href="./Corino.glb" download>Modelo 3D <svg aria-hidden="true" class="i"><use href="#download"/></svg></a>
     <a href="./corino-animations.zip" download>Baixar skill <svg aria-hidden="true" class="i"><use href="#download"/></svg></a>
     <a href="./guia.html#processo">Criação</a>
@@ -122,6 +158,28 @@
     <a href="./guia.html">Guia de uso <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></a>
   </div>
 </footer>
+
+<template id="videoCardTpl">
+  <article class="videoCard">
+    <button type="button" class="videoLaunch">
+      <div class="videoFrame">
+        <img alt="" loading="lazy" decoding="async">
+        <video muted loop playsinline preload="none" aria-hidden="true"></video>
+        <span class="videoPill">IA · 8 s</span>
+        <span class="videoPlay"><svg aria-hidden="true" class="i"><use href="#play"/></svg></span>
+      </div>
+      <div class="videoInfo">
+        <p class="videoCat"></p>
+        <h3></h3>
+        <p class="videoDesc"></p>
+      </div>
+    </button>
+    <div class="videoCardActions">
+      <button type="button" class="videoTo3d">Ver em 3D</button>
+      <a class="videoDownload" download title="Baixar vídeo MP4" aria-label="Baixar vídeo MP4"><svg aria-hidden="true" class="i"><use href="#download"/></svg></a>
+    </div>
+  </article>
+</template>
 
 <template id="card">
   <article class="tile">
@@ -142,10 +200,17 @@
 <dialog id="detail" aria-labelledby="sceneName">
   <div class="detailInner">
     <button class="circle close" aria-label="Fechar animação" autofocus><svg aria-hidden="true" class="i"><use href="#close"/></svg></button>
-    <div class="frame">
+    <div class="frame" id="sceneFrame" data-view="3d">
+      <div class="modeSwitch sceneSwitch" id="sceneModeSwitch" role="group" aria-label="Alternar entre 3D e vídeo IA" hidden>
+        <button type="button" id="sceneMode3d" aria-pressed="true"><svg aria-hidden="true" class="i"><use href="#cube"/></svg>3D</button>
+        <button type="button" id="sceneModeVideo" aria-pressed="false"><svg aria-hidden="true" class="i"><use href="#filmIcon"/></svg>Vídeo IA</button>
+      </div>
+      <div class="sceneVideoWrap" id="sceneVideoWrap" hidden>
+        <video id="sceneVideo" controls playsinline loop preload="none" aria-label="Versão em vídeo real gerado por IA"></video>
+      </div>
       <img class="poster" id="scenePoster" alt="" hidden>
       <div id="sceneDock" class="dock"></div>
-      <div class="frameTools">
+      <div class="frameTools" id="frameTools">
         <button id="replay" class="circle" aria-label="Reiniciar cena" title="Reiniciar cena"><svg aria-hidden="true" class="i"><use href="#loop"/></svg></button>
         <button id="playScene" class="circle" aria-label="Pausar" title="Pausar"><svg aria-hidden="true" class="i"><use href="#pause"/></svg></button>
         <button id="center" class="circle" aria-label="Centralizar câmera" title="Centralizar câmera"><svg aria-hidden="true" class="i"><use href="#spin"/></svg></button>
@@ -162,6 +227,7 @@
       </div>
       <div class="detailActions">
         <a id="openStudio" class="btn ink" href="./Corino-Studio.html">Abrir no estúdio <svg aria-hidden="true" class="i"><use href="#external"/></svg></a>
+        <a id="downloadSceneMp4" class="btn" download hidden><svg aria-hidden="true" class="i"><use href="#download"/></svg>Baixar MP4</a>
         <button id="share" class="btn"><svg aria-hidden="true" class="i"><use href="#link"/></svg>Copiar link</button>
       </div>
       <div class="pager">
@@ -172,9 +238,26 @@
     </div>
   </div>
 </dialog>
-<dialog id="film" aria-label="Vídeo do Korino">
-  <button class="circle close" aria-label="Fechar vídeo" autofocus><svg aria-hidden="true" class="i"><use href="#close"/></svg></button>
-  <video id="player" controls playsinline preload="none" aria-label="Demonstração do personagem Korino em movimento"></video>
+
+<dialog id="film" aria-label="Cinema Korino IA">
+  <button class="circle close filmClose" aria-label="Fechar vídeo" autofocus><svg aria-hidden="true" class="i"><use href="#close"/></svg></button>
+  <video id="player" controls playsinline preload="none" aria-label="Vídeo cinematográfico do Korino gerado por IA"></video>
+  <div class="filmBar">
+    <div class="filmMeta">
+      <p id="filmTag"></p>
+      <h3 id="filmTitle"></h3>
+      <p id="filmDesc"></p>
+    </div>
+    <div class="filmActions">
+      <button type="button" id="filmTo3d" class="filmBtn" hidden><svg aria-hidden="true" class="i"><use href="#cube"/></svg>Ver 3D</button>
+      <a id="filmDownload" class="filmBtn" href="./Corino-Preview.mp4" download><svg aria-hidden="true" class="i"><use href="#download"/></svg>MP4</a>
+      <div class="filmNav">
+        <button type="button" id="filmPrev" class="filmIconBtn" aria-label="Vídeo anterior" title="Anterior"><svg aria-hidden="true" class="i back"><use href="#arrow"/></svg></button>
+        <small id="filmPos"></small>
+        <button type="button" id="filmNext" class="filmIconBtn" aria-label="Próximo vídeo" title="Próximo"><svg aria-hidden="true" class="i"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 </body>

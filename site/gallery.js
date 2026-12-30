@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const detail = $('detail'), film = $('film'), canvas = $('model');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const catalog = window.Corino?.catalog || [];
   const byID = new Map(catalog.map(item => [item.id,item]));
   const thumb = id => './thumbs/' + id + '.png';
@@ -15,6 +16,76 @@
     btn.title = label;
     btn.setAttribute('aria-label',label);
   };
+
+  // Coleção de vídeos reais gerados por IA no Google Flow (Omni 1.2 Flash · 720p · 16:9).
+  const aiVideos = [
+    {
+      id: 'wave',
+      title: 'Café e Boas-vindas',
+      group: 'Expressões',
+      duration: '8 s',
+      description: 'Do café ao ganho operacional: o Korino dá boas-vindas na mesa da KeyCore.',
+      src: './videos/wave.mp4',
+      poster: './videos/wave.jpg'
+    },
+    {
+      id: 'thinking',
+      title: 'O que te toma mais tempo?',
+      group: 'Agente',
+      duration: '8 s',
+      description: 'Cronômetro, notas e diagnóstico claro para transformar rotina manual em processo organizado.',
+      src: './videos/thinking.mp4',
+      poster: './videos/thinking.jpg'
+    },
+    {
+      id: 'coding',
+      title: 'Código em fluxo',
+      group: 'Tech',
+      duration: '8 s',
+      description: 'Construir ficou fácil quando o foco está no gargalo real da operação.',
+      src: './videos/coding.mp4',
+      poster: './videos/coding.jpg'
+    },
+    {
+      id: 'ai',
+      title: 'Rede de IA',
+      group: 'Tech',
+      duration: '8 s',
+      description: 'Agentes de IA trabalhando em sintonia com validação humana e transparência.',
+      src: './videos/ai.mp4',
+      poster: './videos/ai.jpg'
+    },
+    {
+      id: 'turbo',
+      title: 'De 0 a 100',
+      group: 'Velocidade',
+      duration: '8 s',
+      description: 'Automação aplicada em alta velocidade para devolver horas reais ao seu time.',
+      src: './videos/turbo.mp4',
+      poster: './videos/turbo.jpg'
+    },
+    {
+      id: 'launch',
+      title: 'Saiu do papel. Tá no ar!',
+      group: 'Velocidade',
+      duration: '8 s',
+      description: 'Entrega validada em produção e celebração do primeiro resultado em operação.',
+      src: './videos/launch.mp4',
+      poster: './videos/launch.jpg'
+    }
+  ];
+  const aiByID = new Map(aiVideos.map(v => [v.id, v]));
+  const showreel = {
+    id: null,
+    title: 'Showreel Korino IA',
+    group: 'Filme completo · 6 cenas',
+    duration: '30 s',
+    description: 'Montagem cinematográfica das 6 cenas reais do Korino geradas no Google Flow.',
+    src: './Corino-Preview.mp4',
+    poster: './videos/wave.jpg'
+  };
+  const playlist = [showreel, ...aiVideos];
+  let filmIndex = 0;
 
   function menu(open) {
     $('nav').classList.toggle('visible', open);
@@ -65,7 +136,38 @@
   }
 
   let app, heroPaused = reduced, heroId = 'wave', turboTimer;
+  let heroMode = 'video';
   let scenePaused = reduced, selected = null, filter = '', visible = catalog;
+  let sceneView = '3d';
+  const heroVideo = $('heroVideo');
+  if (reduced && heroVideo) heroVideo.pause();
+
+  function setHeroMode(mode) {
+    heroMode = mode;
+    const isVideo = mode === 'video';
+    $('heroVisual').dataset.mode = mode;
+    $('heroModeVideo').setAttribute('aria-pressed', String(isVideo));
+    $('heroMode3d').setAttribute('aria-pressed', String(!isVideo));
+    $('heroVideoControls').hidden = !isVideo;
+    $('hero3dControls').hidden = isVideo;
+    if (isVideo) {
+      resetBoost();
+      app?.setPaused(true);
+      if (!reduced && !film.open && !detail.open) heroVideo.play().catch(()=>{});
+    } else {
+      heroVideo.pause();
+      if (!detail.open && !film.open) show(heroId, heroPaused);
+    }
+  }
+  $('heroModeVideo').onclick = () => setHeroMode('video');
+  $('heroMode3d').onclick = () => setHeroMode('3d');
+  $('heroMute').onclick = () => {
+    heroVideo.muted = !heroVideo.muted;
+    if (!heroVideo.muted) heroVideo.play().catch(()=>{});
+    changeIcon($('heroMute'), heroVideo.muted ? 'volOff' : 'volOn', heroVideo.muted ? 'Ativar som' : 'Silenciar vídeo');
+  };
+  $('heroExpand').onclick = () => openFilm(1);
+
   function pause(value) {
     if (!app) return;
     if (detail.open) scenePaused = value;
@@ -91,10 +193,10 @@
     app = null;
     canvas.hidden = true;
     $('heroPoster').hidden = false;
-    document.querySelector('.heroTools').hidden = true;
-    document.querySelector('.frameTools').hidden = true;
+    $('hero3dControls').hidden = true;
+    $('frameTools').hidden = true;
     $('staticWarning').hidden = false;
-    if (selected) {
+    if (selected && sceneView === '3d') {
       $('scenePoster').src = thumb(selected.id);
       $('scenePoster').hidden = false;
     }
@@ -121,7 +223,7 @@
       show('turbo',false);
       turboTimer = setTimeout(() => {
         resetBoost();
-        if (!detail.open && !film.open) show('wave',heroPaused || reduced);
+        if (!detail.open && !film.open && heroMode==='3d') show('wave',heroPaused || reduced);
       },Math.max(3,byID.get('turbo')?.seconds || 4)*1000);
     }
   };
@@ -129,45 +231,98 @@
   $('replay').onclick = () => { app.seek(0);pause(false); };
   $('center').onclick = () => app.setView();
   document.addEventListener('visibilitychange',()=>{
-    app?.setPaused(document.hidden || film.open || (detail.open ? scenePaused : heroPaused));
+    if (document.hidden) {
+      app?.setPaused(true);
+      heroVideo?.pause();
+    } else if (!film.open && !detail.open) {
+      if (heroMode==='video' && !reduced) heroVideo?.play().catch(()=>{});
+      else if (heroMode==='3d') app?.setPaused(heroPaused);
+    } else if (detail.open && sceneView==='3d') {
+      app?.setPaused(scenePaused);
+    }
   });
+
+  // Alternância 3D / Vídeo IA dentro do modal de detalhes
+  function setSceneView(view) {
+    const vidInfo = selected ? aiByID.get(selected.id) : null;
+    if (view === 'video' && !vidInfo) view = '3d';
+    sceneView = view;
+    const isVideo = view === 'video';
+    $('sceneFrame').dataset.view = view;
+    $('sceneMode3d').setAttribute('aria-pressed', String(!isVideo));
+    $('sceneModeVideo').setAttribute('aria-pressed', String(isVideo));
+    $('sceneVideoWrap').hidden = !isVideo;
+    $('frameTools').hidden = isVideo || !app;
+    const sv = $('sceneVideo');
+    if (isVideo && vidInfo) {
+      app?.setPaused(true);
+      if (sv.dataset.src !== vidInfo.src) {
+        sv.dataset.src = vidInfo.src;
+        sv.poster = vidInfo.poster;
+        sv.src = vidInfo.src;
+      }
+      if (!reduced) sv.play().catch(()=>{});
+    } else {
+      sv.pause();
+      if (app && selected) show(selected.id, reduced);
+    }
+  }
+  $('sceneMode3d').onclick = () => setSceneView('3d');
+  $('sceneModeVideo').onclick = () => setSceneView('video');
 
   // Um único contexto WebGL acompanha a cena aberta e volta à capa ao fechar.
   function currentList() {
     return visible.some(s=>s.id===selected?.id) ? visible : catalog;
   }
-  function display(item) {
+  function display(item, initialView) {
     selected = item;
     const list = currentList();
     const index = list.findIndex(s=>s.id===item.id);
+    const vidInfo = aiByID.get(item.id);
     $('position').textContent = (index+1)+' / '+list.length;
-    $('sceneMeta').textContent = meta(item);
+    $('sceneMeta').textContent = meta(item) + (vidInfo ? ' · Vídeo IA' : '');
     $('sceneName').textContent = item.name;
     $('sceneText').textContent = item.description;
     $('snippet').textContent = code(item.id);
     $('openStudio').href = './Corino-Studio.html#'+item.id;
     $('prev').disabled = $('next').disabled = list.length===1;
-    detail.querySelector('.frame').dataset.type = item.group;
+    $('sceneFrame').dataset.type = item.group;
+    $('sceneModeSwitch').hidden = !vidInfo;
+    const dl = $('downloadSceneMp4');
+    if (vidInfo) {
+      dl.href = vidInfo.src;
+      dl.download = 'Korino-' + item.id + '-AI.mp4';
+      dl.hidden = false;
+    } else {
+      dl.hidden = true;
+    }
     resetBoost();
+    heroVideo.pause();
     if (!detail.open) {
       if (film.open) film.close();
       detail.showModal();
     }
     if (app) {
       if (canvas.parentElement !== $('sceneDock')) $('sceneDock').append(canvas);
-      show(item.id,reduced);
     } else {
       $('scenePoster').src = thumb(item.id);
       $('scenePoster').hidden = false;
     }
+    setSceneView(initialView === 'video' && vidInfo ? 'video' : '3d');
   }
   function closeScene() {
     if (!detail.open) return;
+    $('sceneVideo').pause();
     detail.close();
     selected = null;
     $('toast').hidden = true;
     if (app) {
       $('heroDock').append(canvas);
+    }
+    if (heroMode === 'video') {
+      app?.setPaused(true);
+      if (!reduced) heroVideo.play().catch(()=>{});
+    } else if (app) {
       show('wave',heroPaused);
     }
   }
@@ -188,7 +343,7 @@
     const i = list.findIndex(x=>x.id===selected.id);
     const next = list[(i+amount+list.length)%list.length];
     history.replaceState(history.state,'','#'+next.id);
-    display(next);
+    display(next, sceneView === 'video' && aiByID.has(next.id) ? 'video' : '3d');
   }
   $('prev').onclick = () => step(-1);
   $('next').onclick = () => step(1);
@@ -203,21 +358,64 @@
   });
   window.addEventListener('hashchange',route);
 
-  $('movie').onclick = e=>{
-    if(!film.showModal) return;
-    e.preventDefault();
-    app?.setPaused(true);
-    resetBoost();
-    film.showModal();
+  // Cinema Player (#film) com Showreel + 6 vídeos individuais
+  function loadFilm(idx) {
+    filmIndex = (idx + playlist.length) % playlist.length;
+    const item = playlist[filmIndex];
     const player = $('player');
-    if (!player.hasAttribute('src')) player.src = $('movie').href;
-    player.play().catch(()=>{ /* Os controles nativos ficam disponíveis. */ });
-  };
-  film.querySelector('.close').onclick = ()=>film.close();
-  film.addEventListener('close',()=>{
-    $('player').pause();
-    $('player').currentTime = 0;
-    if(!detail.open) show('wave',heroPaused);
+    $('filmTag').textContent = item.group + ' · ' + item.duration;
+    $('filmTitle').textContent = item.title;
+    $('filmDesc').textContent = item.description;
+    $('filmPos').textContent = (filmIndex + 1) + ' / ' + playlist.length;
+    $('filmDownload').href = item.src;
+    $('filmDownload').download = item.id ? 'Korino-' + item.id + '-AI.mp4' : 'Korino-Showreel-AI.mp4';
+    const to3d = $('filmTo3d');
+    if (item.id && byID.has(item.id)) {
+      to3d.hidden = false;
+      to3d.onclick = () => {
+        const target = byID.get(item.id);
+        film.close();
+        history.pushState({corinoScene:true},'','#'+target.id);
+        display(target, '3d');
+      };
+    } else {
+      to3d.hidden = true;
+    }
+    player.poster = item.poster;
+    player.src = item.src;
+    player.play().catch(()=>{ /* Controles nativos disponíveis */ });
+  }
+  function openFilm(idx = 0) {
+    if (!film.showModal) {
+      location.href = playlist[idx].src;
+      return;
+    }
+    app?.setPaused(true);
+    heroVideo.pause();
+    resetBoost();
+    if (detail.open) closeScene();
+    if (!film.open) film.showModal();
+    loadFilm(idx);
+  }
+  $('movie').onclick = e => { e.preventDefault(); openFilm(0); };
+  $('watchReel').onclick = () => openFilm(0);
+  $('filmPrev').onclick = () => loadFilm(filmIndex - 1);
+  $('filmNext').onclick = () => loadFilm(filmIndex + 1);
+  film.querySelector('.close').onclick = () => film.close();
+  film.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      loadFilm(filmIndex + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  film.addEventListener('close', () => {
+    const player = $('player');
+    player.pause();
+    player.currentTime = 0;
+    if (!detail.open) {
+      if (heroMode === 'video' && !reduced) heroVideo.play().catch(()=>{});
+      else if (heroMode === '3d') show('wave', heroPaused);
+    }
   });
   for (const dialog of [detail,film]) {
     dialog.addEventListener('click',e=>{
@@ -225,7 +423,43 @@
     });
   }
 
-  // Cada miniatura é um PNG local. Nenhum cartão cria um segundo renderizador.
+  // Renderiza a vitrine de vídeos reais IA (#videos)
+  aiVideos.forEach((vid, i) => {
+    const card = $('videoCardTpl').content.firstElementChild.cloneNode(true);
+    const launch = card.querySelector('.videoLaunch');
+    const img = card.querySelector('img');
+    const preview = card.querySelector('video');
+    img.src = vid.poster;
+    img.alt = vid.title + ' — Korino em vídeo real';
+    card.querySelector('.videoPill').textContent = 'IA · ' + vid.duration;
+    card.querySelector('.videoCat').textContent = vid.group;
+    card.querySelector('h3').textContent = vid.title;
+    card.querySelector('.videoDesc').textContent = vid.description;
+    const dl = card.querySelector('.videoDownload');
+    dl.href = vid.src;
+    dl.download = 'Korino-' + vid.id + '-AI.mp4';
+    const to3d = card.querySelector('.videoTo3d');
+    to3d.onclick = () => {
+      const target = byID.get(vid.id);
+      if (!target) return;
+      history.pushState({corinoScene:true},'','#'+target.id);
+      display(target, '3d');
+    };
+    launch.onclick = () => openFilm(i + 1);
+    if (finePointer && !reduced) {
+      card.addEventListener('mouseenter', () => {
+        if (!preview.getAttribute('src')) preview.src = vid.src;
+        preview.play().then(() => card.classList.add('playing')).catch(()=>{});
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('playing');
+        preview.pause();
+      });
+    }
+    $('videoGrid').append(card);
+  });
+
+  // Cada miniatura é um PNG local; cartões com vídeo IA ganham selo e prévia ao passar o mouse.
   const featured = [
     'thinking','joy','robot','launch','speaking','hug','coding','turbo',
     'listening','curious','drone','sprint','idle','wave','ai','brainstorm',
@@ -236,8 +470,10 @@
   const entries = ordered.map((item,i)=>{
     const tile = $('card').content.firstElementChild.cloneNode(true);
     const open = tile.querySelector('.open');
+    const thumbEl = tile.querySelector('.thumb');
     const img = tile.querySelector('img');
     const quick = tile.querySelector('.quick');
+    const vidInfo = aiByID.get(item.id);
     tile.dataset.type = item.group;
     tile.dataset.id = item.id;
     open.href = '#'+item.id;
@@ -245,8 +481,32 @@
     open.setAttribute('aria-label','Ver animação '+item.name);
     img.src = thumb(item.id);
     if (i<4) img.loading='eager';
+    if (vidInfo) {
+      const badge = document.createElement('span');
+      badge.className = 'aiBadge';
+      badge.textContent = 'Vídeo IA';
+      thumbEl.append(badge);
+      if (finePointer && !reduced) {
+        const pv = document.createElement('video');
+        pv.className = 'tilePreview';
+        pv.muted = true;
+        pv.loop = true;
+        pv.playsInline = true;
+        pv.preload = 'none';
+        pv.setAttribute('aria-hidden','true');
+        thumbEl.append(pv);
+        tile.addEventListener('mouseenter', () => {
+          if (!pv.getAttribute('src')) pv.src = vidInfo.src;
+          pv.play().then(() => tile.classList.add('previewing')).catch(()=>{});
+        });
+        tile.addEventListener('mouseleave', () => {
+          tile.classList.remove('previewing');
+          pv.pause();
+        });
+      }
+    }
     tile.querySelector('h3').textContent = item.name;
-    tile.querySelector('p').textContent = meta(item);
+    tile.querySelector('p').textContent = meta(item) + (vidInfo ? ' · IA' : '');
     quick.title = 'Copiar código de '+item.name;
     quick.setAttribute('aria-label',quick.title);
     quick.onclick = () => copy(code(item.id),'Código copiado');
@@ -257,7 +517,7 @@
       display(item);
     };
     $('grid').append(tile);
-    const terms = normalize([item.id,item.name,item.description,item.event,item.group].join(' '));
+    const terms = normalize([item.id,item.name,item.description,item.event,item.group,vidInfo?'video ia':''].join(' '));
     return {tile,item,terms};
   });
   function search() {
@@ -290,8 +550,12 @@
   }
   try {
     app = Corino.mount(canvas,{state:'wave',quality:'auto',background:null,paused:true});
-    show('wave',reduced);
+    app.setView();
+    app.setState('wave');
+    app.seek(1.15);
+    app.setPaused(true);
     $('heroPoster').hidden = true;
+    setHeroMode('video');
   } catch(err) {
     console.warn('Prévia estática do Korino.',err);
     fallback();
