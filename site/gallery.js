@@ -547,14 +547,13 @@
   };
   search();
 
-  // Vitrine interativa de animações com fundo transparente (24 estados 3D + 3 cenas IA)
+  // Vitrine interativa de animações com fundo transparente (24 estados 3D + 2 cenas IA)
   const alphaSelect = $('alphaSelect');
   const alphaVideo = $('alphaVideo');
   if (alphaSelect && alphaVideo) {
     const alphaOptions = [
       { id: 'ia-wave', label: 'Vídeo IA · Aceno (Google Flow · 8 s)', tag: 'Vídeo IA · Chroma Key recortado' },
       { id: 'ia-idle', label: 'Vídeo IA · Disponível (Google Flow · 8 s)', tag: 'Vídeo IA · Chroma Key recortado' },
-      { id: 'ia-listening', label: 'Vídeo IA · Ouvindo (Google Flow · 8 s)', tag: 'Vídeo IA · Chroma Key recortado' },
       ...ordered.map(item => ({
         id: item.id,
         label: '3D · ' + item.name + ' (' + item.group + ' · ' + time(item.seconds || 4) + ')',
