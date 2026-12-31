@@ -58,6 +58,7 @@
   </a>
   <nav id="nav" aria-label="Navegação principal">
     <a href="#videos">Vídeos IA</a>
+    <a href="#transparente">Transparente</a>
     <a href="#galeria">Animações 3D</a>
     <a href="./guia.html">Documentação</a>
     <a href="./corino-animations.zip" download>Skill <svg aria-hidden="true" class="i"><use href="#download"/></svg></a>
@@ -118,6 +119,49 @@
       <button type="button" id="watchReel" class="btn reelBtn"><svg aria-hidden="true" class="i"><use href="#play"/></svg>Showreel completo · 30 s</button>
     </div>
     <div class="videoGrid" id="videoGrid"></div>
+  </section>
+
+  <section id="transparente" aria-labelledby="alphaTitulo">
+    <div class="alphaCard">
+      <div class="alphaStage" id="alphaStage" data-bg="checker">
+        <span class="alphaTag" id="alphaTag">Piloto IA · Canal alfa</span>
+        <video id="alphaVideo" autoplay muted loop playsinline preload="metadata" poster="./alpha/ia-wave.png" aria-label="Prévia do Korino com fundo transparente sobre fundos diferentes">
+          <source src="./alpha/ia-wave.mov" type="video/mp4; codecs=&quot;hvc1&quot;">
+          <source src="./alpha/ia-wave.webm" type="video/webm">
+        </video>
+        <div class="bgSwatches" id="bgSwatches" role="group" aria-label="Testar sobre diferentes fundos">
+          <button type="button" data-bg="checker" aria-pressed="true" title="Fundo quadriculado transparente"><span></span>Quadriculado</button>
+          <button type="button" data-bg="dark" aria-pressed="false" title="Fundo escuro KeyCore"><span></span>Escuro</button>
+          <button type="button" data-bg="cream" aria-pressed="false" title="Fundo claro creme"><span></span>Claro</button>
+          <button type="button" data-bg="grad" aria-pressed="false" title="Gradiente KeyCore"><span></span>Gradiente</button>
+        </div>
+      </div>
+      <div class="alphaInfo">
+        <p class="eyebrow"><i></i> Canal alfa real · WebM + MOV</p>
+        <div class="titleGroup alphaTitleRow">
+          <h2 id="alphaTitulo">Fundo transparente</h2>
+          <span class="badgeCount">24 + IA</span>
+        </div>
+        <p class="sectionSub">Todas as 24 animações 3D com transparência nativa e o piloto em vídeo real de IA (recorte chroma key + despill), prontos para Reels, CapCut, Premiere, Final Cut, OBS e sobreposição na web.</p>
+        <div class="alphaPicker">
+          <label for="alphaSelect">Escolher animação para testar e baixar</label>
+          <select id="alphaSelect"></select>
+        </div>
+        <div class="alphaQuickChips" id="alphaQuickChips" role="group" aria-label="Atalhos rápidos de animações transparentes">
+          <button type="button" data-alpha="ia-wave" aria-pressed="true">Piloto IA · Aceno</button>
+          <button type="button" data-alpha="wave" aria-pressed="false">3D · Aceno</button>
+          <button type="button" data-alpha="turbo" aria-pressed="false">3D · De 0 a 100</button>
+          <button type="button" data-alpha="coding" aria-pressed="false">3D · Código</button>
+          <button type="button" data-alpha="ai" aria-pressed="false">3D · Rede de IA</button>
+          <button type="button" data-alpha="launch" aria-pressed="false">3D · Lançamento</button>
+        </div>
+        <div class="alphaActions">
+          <a id="alphaDlWebm" class="btn ink" href="./alpha/ia-wave.webm" download="Korino-ia-wave-alfa.webm"><svg aria-hidden="true" class="i"><use href="#download"/></svg>Baixar WebM Alfa</a>
+          <a id="alphaDlMov" class="btn reelBtn" href="./alpha/ia-wave.mov" download="Korino-ia-wave-alfa.mov"><svg aria-hidden="true" class="i"><use href="#download"/></svg>Baixar MOV Alfa</a>
+        </div>
+        <p class="alphaHint">WebM (VP9 alfa) para web, Chrome, Firefox e OBS · MOV (HEVC Alpha) para Safari, macOS, CapCut e Final Cut.</p>
+      </div>
+    </div>
   </section>
 
   <section id="galeria" aria-labelledby="galeriaTitulo">
@@ -227,7 +271,9 @@
       </div>
       <div class="detailActions">
         <a id="openStudio" class="btn ink" href="./Corino-Studio.html">Abrir no estúdio <svg aria-hidden="true" class="i"><use href="#external"/></svg></a>
-        <a id="downloadSceneMp4" class="btn" download hidden><svg aria-hidden="true" class="i"><use href="#download"/></svg>Baixar MP4</a>
+        <a id="downloadAlphaWebm" class="btn" href="./alpha/wave.webm" download><svg aria-hidden="true" class="i"><use href="#download"/></svg>WebM Alfa</a>
+        <a id="downloadAlphaMov" class="btn" href="./alpha/wave.mov" download><svg aria-hidden="true" class="i"><use href="#download"/></svg>MOV Alfa</a>
+        <a id="downloadSceneMp4" class="btn" download hidden><svg aria-hidden="true" class="i"><use href="#download"/></svg>MP4 IA</a>
         <button id="share" class="btn"><svg aria-hidden="true" class="i"><use href="#link"/></svg>Copiar link</button>
       </div>
       <div class="pager">

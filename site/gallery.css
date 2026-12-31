@@ -148,6 +148,72 @@ h1 span {color:#7b64cb}
 .videoDownload {width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#515b71}
 .videoDownload .i {width:16px;height:16px}
 
+/* Seção Fundo Transparente (Canal Alfa) */
+#transparente {margin-top:clamp(42px,4.2vw,72px);scroll-margin-top:24px}
+.alphaCard {
+  display:grid;grid-template-columns:48% 52%;background:#fff;border:1px solid #eae8e2;
+  border-radius:clamp(24px,2.6vw,36px);overflow:hidden;box-shadow:0 12px 38px #1d1a380a
+}
+.alphaStage {
+  position:relative;display:grid;place-items:center;min-height:clamp(340px,30vw,460px);
+  padding:56px 24px 72px;overflow:hidden;transition:background .25s ease
+}
+.alphaStage[data-bg="checker"] {
+  background-color:#ecebf0;
+  background-image:
+    linear-gradient(45deg,#d8d7df 25%,transparent 25%),
+    linear-gradient(-45deg,#d8d7df 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#d8d7df 75%),
+    linear-gradient(-45deg,transparent 75%,#d8d7df 75%);
+  background-size:28px 28px;
+  background-position:0 0,0 14px,14px -14px,-14px 0
+}
+.alphaStage[data-bg="dark"] {background:#0e002a}
+.alphaStage[data-bg="cream"] {background:#fdfcf9}
+.alphaStage[data-bg="grad"] {background:linear-gradient(125deg,#ee00ca 0%,#8052e6 50%,#00c9e9 100%)}
+.alphaStage video {
+  display:block;width:100%;max-width:440px;max-height:330px;object-fit:contain;
+  filter:drop-shadow(0 12px 24px #0e002a18)
+}
+.alphaTag {
+  position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:20px;
+  font-size:12px;font-weight:630;color:#fff;background:#192031b8;border:1px solid #ffffff2b;backdrop-filter:blur(8px)
+}
+.bgSwatches {
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:6px;padding:5px;border-radius:28px;
+  background:#ffffffea;border:1px solid #00000010;backdrop-filter:blur(10px);box-shadow:0 6px 20px #14122b18;
+  max-width:calc(100% - 24px);overflow-x:auto
+}
+.bgSwatches button {
+  height:32px;padding:0 11px;gap:6px;border-radius:20px;font-size:12.5px;font-weight:590;color:#394053;white-space:nowrap
+}
+.bgSwatches button span {width:13px;height:13px;border-radius:50%;border:1px solid #00000024;flex:none}
+.bgSwatches button[data-bg="checker"] span {background:conic-gradient(#cfced8 25%,#fff 0 50%,#cfced8 0 75%,#fff 0)}
+.bgSwatches button[data-bg="dark"] span {background:#0e002a}
+.bgSwatches button[data-bg="cream"] span {background:#fdfcf9}
+.bgSwatches button[data-bg="grad"] span {background:linear-gradient(125deg,#ee00ca,#8052e6,#00c9e9)}
+.bgSwatches button[aria-pressed="true"] {background:var(--ink);color:#fff}
+.alphaInfo {padding:clamp(28px,3.2vw,46px);display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
+.alphaTitleRow {margin-top:2px}
+.alphaPicker {display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.alphaPicker label {font-size:13px;font-weight:600;color:var(--muted)}
+.alphaPicker select {
+  height:44px;padding:0 14px;border-radius:14px;border:1px solid #dadbe2;background:#f9f9fc;
+  color:var(--ink);font:inherit;font-size:14.5px;font-weight:550;cursor:pointer
+}
+.alphaPicker select:focus-visible {outline:2px solid var(--violet);outline-offset:1px}
+.alphaQuickChips {display:flex;flex-wrap:wrap;gap:6px}
+.alphaQuickChips button {
+  min-height:33px;padding:0 12px;border-radius:18px;border:1px solid #e0dfea;
+  font-size:12.5px;font-weight:560;color:#41485e;background:#fff
+}
+.alphaQuickChips button[aria-pressed="true"] {background:var(--violet);border-color:var(--violet);color:#fff}
+.alphaActions {display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.alphaActions .btn {min-height:44px;padding:0 18px;font-size:14px}
+.alphaActions .i {width:16px;height:16px}
+.alphaHint {font-size:12.5px;line-height:1.45;color:var(--muted)}
+
 #galeria {margin-top:clamp(46px,4.4vw,76px);scroll-margin-top:24px}
 .catalogHead {justify-content:space-between;gap:16px}
 .titleGroup {gap:12px}
@@ -248,7 +314,7 @@ code {font:14px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wra
   .videoCard:hover {transform:translateY(-4px);box-shadow:0 16px 40px #1e184014;border-color:#d6d0ea}
   .videoCard:hover .videoPlay {background:var(--violet);color:#fff;transform:scale(1.06)}
   .videoCard:hover .videoInfo h3 {color:var(--violet)}
-  .videoTo3d:hover,.videoDownload:hover,#filters button:hover:not([aria-pressed=true]),#share:hover,#downloadSceneMp4:hover,.quick:hover,#copy:hover {background:#ebe8f8;color:#423184}
+  .videoTo3d:hover,.videoDownload:hover,#filters button:hover:not([aria-pressed=true]),#share:hover,#downloadSceneMp4:hover,#downloadAlphaWebm:hover,#downloadAlphaMov:hover,.alphaQuickChips button:hover:not([aria-pressed=true]),.quick:hover,#copy:hover {background:#ebe8f8;color:#423184}
   .open:hover img {transform:translateY(-3px) scale(1.055)}
   .open:hover h3 {color:var(--violet)}
 }
@@ -280,6 +346,8 @@ code {font:14px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wra
   .playVideo {gap:6px}
   .tagline {font-size:16px}
   .detailInner {grid-template-columns:46% 54%}
+  .alphaCard {grid-template-columns:1fr}
+  .alphaStage {min-height:320px}
   .frame {min-height:440px}
   .frame:before {display:none}
   .foot div {gap:15px}

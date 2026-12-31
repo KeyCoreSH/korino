@@ -289,6 +289,10 @@
     $('sceneFrame').dataset.type = item.group;
     $('sceneModeSwitch').hidden = !vidInfo;
     const dl = $('downloadSceneMp4');
+    $('downloadAlphaWebm').href = './alpha/' + item.id + '.webm';
+    $('downloadAlphaWebm').download = 'Korino-' + item.id + '-alfa.webm';
+    $('downloadAlphaMov').href = './alpha/' + item.id + '.mov';
+    $('downloadAlphaMov').download = 'Korino-' + item.id + '-alfa.mov';
     if (vidInfo) {
       dl.href = vidInfo.src;
       dl.download = 'Korino-' + item.id + '-AI.mp4';
@@ -542,6 +546,56 @@
     filter='';$('query').value='';search();$('query').focus();
   };
   search();
+
+  // Vitrine interativa de animações com fundo transparente (24 estados 3D + Piloto IA)
+  const alphaSelect = $('alphaSelect');
+  const alphaVideo = $('alphaVideo');
+  if (alphaSelect && alphaVideo) {
+    const alphaOptions = [
+      { id: 'ia-wave', label: 'Piloto IA · Aceno (Google Flow · 8 s)', tag: 'Piloto IA · Chroma Key recortado' },
+      ...ordered.map(item => ({
+        id: item.id,
+        label: '3D · ' + item.name + ' (' + item.group + ' · ' + time(item.seconds || 4) + ')',
+        tag: '3D Alfa nativo · ' + item.name
+      }))
+    ];
+    for (const opt of alphaOptions) {
+      const el = document.createElement('option');
+      el.value = opt.id;
+      el.textContent = opt.label;
+      alphaSelect.append(el);
+    }
+    function setAlphaClip(id) {
+      const opt = alphaOptions.find(o => o.id === id) || alphaOptions[0];
+      alphaSelect.value = opt.id;
+      $('alphaTag').textContent = opt.tag;
+      $('alphaDlWebm').href = './alpha/' + opt.id + '.webm';
+      $('alphaDlWebm').download = 'Korino-' + opt.id + '-alfa.webm';
+      $('alphaDlMov').href = './alpha/' + opt.id + '.mov';
+      $('alphaDlMov').download = 'Korino-' + opt.id + '-alfa.mov';
+      for (const chip of $('alphaQuickChips').children) {
+        chip.setAttribute('aria-pressed', String(chip.dataset.alpha === opt.id));
+      }
+      alphaVideo.poster = opt.id === 'ia-wave' ? './alpha/ia-wave.png' : thumb(opt.id);
+      const sources = alphaVideo.querySelectorAll('source');
+      sources[0].src = './alpha/' + opt.id + '.mov';
+      sources[1].src = './alpha/' + opt.id + '.webm';
+      alphaVideo.load();
+      if (!reduced) alphaVideo.play().catch(()=>{});
+    }
+    alphaSelect.addEventListener('change', () => setAlphaClip(alphaSelect.value));
+    $('alphaQuickChips').onclick = e => {
+      const btn = e.target.closest('[data-alpha]');
+      if (btn) setAlphaClip(btn.dataset.alpha);
+    };
+    $('bgSwatches').onclick = e => {
+      const btn = e.target.closest('[data-bg]');
+      if (!btn) return;
+      $('alphaStage').dataset.bg = btn.dataset.bg;
+      for (const b of $('bgSwatches').children) b.setAttribute('aria-pressed', String(b === btn));
+    };
+    if (reduced) alphaVideo.pause();
+  }
 
   if (!catalog.length) {
     fallback();
