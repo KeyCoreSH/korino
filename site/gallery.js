@@ -547,12 +547,14 @@
   };
   search();
 
-  // Vitrine interativa de animações com fundo transparente (24 estados 3D + Piloto IA)
+  // Vitrine interativa de animações com fundo transparente (24 estados 3D + 3 cenas IA)
   const alphaSelect = $('alphaSelect');
   const alphaVideo = $('alphaVideo');
   if (alphaSelect && alphaVideo) {
     const alphaOptions = [
-      { id: 'ia-wave', label: 'Piloto IA · Aceno (Google Flow · 8 s)', tag: 'Piloto IA · Chroma Key recortado' },
+      { id: 'ia-wave', label: 'Vídeo IA · Aceno (Google Flow · 8 s)', tag: 'Vídeo IA · Chroma Key recortado' },
+      { id: 'ia-idle', label: 'Vídeo IA · Disponível (Google Flow · 8 s)', tag: 'Vídeo IA · Chroma Key recortado' },
+      { id: 'ia-listening', label: 'Vídeo IA · Ouvindo (Google Flow · 8 s)', tag: 'Vídeo IA · Chroma Key recortado' },
       ...ordered.map(item => ({
         id: item.id,
         label: '3D · ' + item.name + ' (' + item.group + ' · ' + time(item.seconds || 4) + ')',
@@ -576,7 +578,7 @@
       for (const chip of $('alphaQuickChips').children) {
         chip.setAttribute('aria-pressed', String(chip.dataset.alpha === opt.id));
       }
-      alphaVideo.poster = opt.id === 'ia-wave' ? './alpha/ia-wave.png' : thumb(opt.id);
+      alphaVideo.poster = opt.id.startsWith('ia-') ? './alpha/' + opt.id + '.png' : thumb(opt.id);
       const sources = alphaVideo.querySelectorAll('source');
       sources[0].src = './alpha/' + opt.id + '.mov';
       sources[1].src = './alpha/' + opt.id + '.webm';
